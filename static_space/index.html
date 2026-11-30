@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BanglaPhotocard Checker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <h1>BanglaPhotocard Checker</h1>
+          <p>
+            Test Bengali news photocards with models from the BanglaFakeCard benchmark (ICCIT 2026).
+            Models run locally in your browser with ONNX Runtime Web, so uploaded images never leave your device.
+          </p>
+        </div>
+      </div>
+      <div class="header-links">
+        <a class="pill-link" href="https://doi.org/10.7910/DVN/W8K5BE" target="_blank" rel="noopener">Dataset (Harvard Dataverse)</a>
+        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-densenet121" target="_blank" rel="noopener">DenseNet-121</a>
+        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-resnet50" target="_blank" rel="noopener">ResNet-50</a>
+        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-swin-tiny" target="_blank" rel="noopener">Swin-Tiny</a>
+        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-efficientnet-b0" target="_blank" rel="noopener">EfficientNet-B0</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="checker" type="button">Photocard checker</button>
+      <button class="tab-btn" data-tab="benchmark" type="button">Model guide and results</button>
+      <button class="tab-btn" data-tab="paper" type="button">About and citation</button>
+    </nav>
+
+    <!-- Tab 1: Photocard Checker -->
+    <section id="tab-checker" class="tab-panel active">
+      <div class="workspace-grid">
+        <!-- Left column: Upload + Actions + Protocol/Model Selection -->
+        <div class="card stack">
+          <div>
+            <div id="dropzone" class="dropzone" tabindex="0">
+              <div id="dropzone-hint">
+                <div class="upload-title">Upload a Bengali news photocard</div>
+                <div class="upload-sub">
+                  Drop a PNG, JPG, or WebP file here, click to browse, or paste from your clipboard.
+                </div>
+              </div>
+              <img id="preview-img" alt="Uploaded photocard preview" style="display:none;" />
+              <input id="file-input" type="file" accept="image/*" style="display:none;" />
+            </div>
+            <div id="file-meta" class="file-meta"></div>
+          </div>
+
+          <div class="btn-row">
+            <button id="predict-btn" class="btn-primary" type="button">Run check</button>
+            <button id="clear-btn" class="btn-secondary" type="button">Clear</button>
+          </div>
+          <div id="status-bar" class="status-bar">
+            <span class="status-spinner" aria-hidden="true"></span>
+            <span id="status-text"></span>
+          </div>
+
+          <div>
+            <span class="field-label">Evaluation protocol</span>
+            <div id="mode-group" class="segmented">
+              <label class="seg-opt">
+                <input type="radio" name="mode" value="outlet_disjoint" checked />
+                <span>Outlet-disjoint</span>
+              </label>
+              <label class="seg-opt">
+                <input type="radio" name="mode" value="random" />
+                <span>Random split</span>
+              </label>
+              <label class="seg-opt">
+                <input type="radio" name="mode" value="compare" />
+                <span>Compare both</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="controls-row" class="controls-row with-fold">
+            <div>
+              <label class="field-label" for="arch-select">Architecture</label>
+              <select id="arch-select" class="select-input"></select>
+            </div>
+            <div id="fold-wrap">
+              <label class="field-label" for="fold-select">Fold</label>
+              <select id="fold-select" class="select-input">
+                <option value="ensemble" selected>5-fold ensemble</option>
+                <option value="0">Fold 0 (KK, BK, ST, BS)</option>
+                <option value="1">Fold 1 (DS, DES, IT, GV)</option>
+                <option value="2">Fold 2 (PA, PU, RT, XX)</option>
+                <option value="3">Fold 3 (JM, JO, JG)</option>
+                <option value="4">Fold 4 (CH, CB, SM, MB)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="arch-card" class="info-box"></div>
+
+          <details class="protocol-details info-box" open>
+            <summary>How this protocol was evaluated</summary>
+            <div id="protocol-guide"></div>
+          </details>
+        </div>
+
+        <!-- Right column: Verdict + Probabilities + Breakdown + Diagnostics -->
+        <div class="card stack">
+          <div id="verdict-area">
+            <div class="empty-result">
+              <p style="margin:0 0 8px 0;font-weight:600;color:#0f172a;">Upload a photocard on the left to run a check.</p>
+              <p style="margin:0;">
+                First inference with a model downloads its ONNX weights from Hugging Face Hub and caches them in your browser.
+                Choose Outlet-disjoint for unseen news outlets, Random split for the 19 BanglaFakeCard outlets, or Compare both to inspect protocol differences.
+              </p>
+            </div>
+          </div>
+
+          <div id="prob-section" style="display:none;">
+            <span class="field-label">Class probabilities</span>
+            <div class="prob-bars">
+              <div>
+                <div class="prob-header"><span>Authentic (Real)</span><span id="prob-real-text">0.0%</span></div>
+                <div class="prob-track"><div id="prob-real-bar" class="prob-fill-real" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div class="prob-header"><span>Fabricated (Fake)</span><span id="prob-fake-text">0.0%</span></div>
+                <div class="prob-track"><div id="prob-fake-bar" class="prob-fill-fake" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="breakdown-section" style="display:none;">
+            <span class="field-label">Fold and model breakdown</span>
+            <div id="breakdown-table" class="table-wrap"></div>
+          </div>
+
+          <div id="resolution-area"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Model Guide and Benchmark Results -->
+    <section id="tab-benchmark" class="tab-panel">
+      <div class="stack">
+        <div class="card">
+          <h2 class="section-title">Which model fits your image?</h2>
+          <p class="section-sub">Match a protocol and architecture to what you are testing.</p>
+          <div id="decision-guide-table" class="table-wrap"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Outlet-disjoint leaderboard (5-fold cross-validation)</h2>
+          <p class="section-sub">
+            A 16-bin colour histogram reaches 0.682 macro-F1 on the same folds. Only DenseNet-121 (0.697) and ResNet-50 (0.695) exceed it, and they are statistically tied (<code>p = 0.966</code>).
+          </p>
+          <div id="table1-wrap" class="table-wrap"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Shortcut gap across protocols (accuracy)</h2>
+          <p class="section-sub">
+            On a random split, a classifier reading only image width, height, and file size (zero pixels read) reaches 93.8%, and neural models reach 92.2% to 97.1%. Holding out outlets drops accuracy by 25.3 to 40.8 points.
+          </p>
+          <div id="ceiling-wrap" class="table-wrap"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="section-title">Recall by credibility tier (outlet-disjoint)</h2>
+            <p class="section-sub">
+              Tier 1 holds authentic cards, Tier 2 holds branded satire outlets, and Tier 3 holds unbranded generic fakes (<code>XX</code>, Fold 2). Every model loses roughly half its recall when branding is absent.
+            </p>
+            <div id="tier-wrap" class="table-wrap"></div>
+          </div>
+          <div class="card">
+            <h2 class="section-title">Architecture complexity</h2>
+            <p class="section-sub">
+              Larger capacity does not translate to better unseen-outlet generalization: DenseNet-121 (7.0M parameters) leads while ViT-B/16 (85.8M parameters) trails by 0.128 macro-F1.
+            </p>
+            <div id="complexity-wrap" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Per-genre macro-F1 (outlet-disjoint)</h2>
+          <p class="section-sub">
+            International news (<code>INT</code>) is the most consistent genre across models (0.664 to 0.721), while disaster (<code>DIS</code>) and politics (<code>POL</code>) are the hardest.
+          </p>
+          <div id="genre-wrap" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: About and Citation -->
+    <section id="tab-paper" class="tab-panel">
+      <div class="card stack">
+        <div>
+          <h2 class="section-title">Key findings from the benchmark (ICCIT 2026)</h2>
+          <ol style="padding-left:20px;margin:8px 0 0 0;">
+            <li>Every outlet in BanglaFakeCard is either 100% authentic or 100% fabricated. On a random split, models memorize mastheads and image resolution to reach 92.2% to 97.1% accuracy. Holding out full parody pairs (<code>KK/BK</code>, <code>DS/DES</code>, <code>PA/PU</code>, <code>JM/JO</code>, <code>CH/CB</code>) drops macro-F1 to 0.481 to 0.697.</li>
+            <li>Outlet-level bootstrap confidence intervals place the 0.682 colour-histogram baseline inside the 95% interval of seven of the eight tested models. Only ConvNeXt-Tiny sits outside that interval, and it sits below it.</li>
+            <li>Mean recall across all eight models is 66.0% on branded fakes (Tier 2) and 31.9% on unbranded fakes (Tier 3), showing that vision classifiers depend heavily on mastheads.</li>
+            <li>Removing <code>ResolutionJitter</code> drops ResNet-50 from 0.695 to 0.665 macro-F1 and more than doubles its cross-fold standard deviation from 0.048 to 0.115.</li>
+            <li>This tool covers image-only classification. Text extraction (OCR), multimodal fusion, and explainability methods are excluded from this benchmark.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="section-title">Hosted model repositories</h2>
+          <ul style="padding-left:20px;margin:8px 0 0 0;">
+            <li><a href="https://huggingface.co/emon4075/banglafakecard-densenet121" target="_blank" rel="noopener"><code>emon4075/banglafakecard-densenet121</code></a>: outlet-disjoint (folds 0 to 4) and random split (<code>safetensors</code> and <code>onnx</code>)</li>
+            <li><a href="https://huggingface.co/emon4075/banglafakecard-resnet50" target="_blank" rel="noopener"><code>emon4075/banglafakecard-resnet50</code></a>: outlet-disjoint (folds 0 to 4) (<code>safetensors</code> and <code>onnx</code>)</li>
+            <li><a href="https://huggingface.co/emon4075/banglafakecard-swin-tiny" target="_blank" rel="noopener"><code>emon4075/banglafakecard-swin-tiny</code></a>: outlet-disjoint (folds 0 to 4) and random split (<code>safetensors</code> and <code>onnx</code>)</li>
+            <li><a href="https://huggingface.co/emon4075/banglafakecard-efficientnet-b0" target="_blank" rel="noopener"><code>emon4075/banglafakecard-efficientnet-b0</code></a>: random split (fold 0) (<code>safetensors</code> and <code>onnx</code>)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="section-title">Dataset access and licensing</h2>
+          <ul style="padding-left:20px;margin:8px 0 0 0;">
+            <li>Annotations, transcriptions, split files, and out-of-fold predictions are published under CC BY 4.0 on <a href="https://doi.org/10.7910/DVN/W8K5BE" target="_blank" rel="noopener">Harvard Dataverse (DOI: 10.7910/DVN/W8K5BE)</a>.</li>
+            <li>The 3,962 photocard images are available for academic and non-commercial research upon request because copyright in the cards remains with the originating news outlets.</li>
+            <li>These models are research benchmarks and should not be used for automated moderation or fact-checking.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 class="section-title" style="margin:0;">BibTeX citation</h2>
+            <button id="copy-bib-btn" class="btn-secondary" type="button" style="padding:6px 12px;font-size:0.82rem;">Copy BibTeX</button>
+          </div>
+          <pre id="bibtex-block" class="bibtex">@misc{banglafakecard,
+  author    = {Emon, Md Abdullah Al Mamun and Ali, Emran and Al Mahmud, Saad and Faruk, Omar and Fahim, Faysal and Alam Patwary, M. Jamshed},
+  title     = {{BanglaFakeCard}: An {OCR}-Annotated Corpus of Authentic and Fabricated {Bengali} News Photocards},
+  year      = {2026},
+  publisher = {Harvard Dataverse},
+  doi       = {10.7910/DVN/W8K5BE},
+  url       = {https://doi.org/10.7910/DVN/W8K5BE}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

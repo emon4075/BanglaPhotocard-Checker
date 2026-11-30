@@ -1,0 +1,114 @@
+{
+  "outlet_disjoint": {
+    "macro_f1": 0.6968,
+    "macro_f1_sd": 0.1487,
+    "balanced_accuracy": 0.7064,
+    "balanced_accuracy_sd": 0.148,
+    "roc_auc": 0.7645,
+    "roc_auc_sd": 0.1855,
+    "accuracy": 0.703,
+    "bootstrap_95ci": [
+      0.558,
+      0.8201
+    ],
+    "per_fold": [
+      {
+        "model": "densenet121",
+        "protocol": "outlet_disjoint",
+        "fold": 0,
+        "n": 736,
+        "accuracy": 0.7065217391304348,
+        "balanced_accuracy": 0.71375580284756,
+        "macro_f1": 0.703358710255262,
+        "weighted_f1": 0.7017771958176757,
+        "precision": 0.6436285097192225,
+        "recall": 0.8538681948424068,
+        "f1": 0.7339901477832512,
+        "roc_auc": 0.7048377423868861
+      },
+      {
+        "model": "densenet121",
+        "protocol": "outlet_disjoint",
+        "fold": 1,
+        "n": 828,
+        "accuracy": 0.4770531400966183,
+        "balanced_accuracy": 0.4790892166189078,
+        "macro_f1": 0.4703716014092933,
+        "weighted_f1": 0.4693657783810939,
+        "precision": 0.4808917197452229,
+        "recall": 0.3586698337292161,
+        "f1": 0.4108843537414966,
+        "roc_auc": 0.4763491628099704
+      },
+      {
+        "model": "densenet121",
+        "protocol": "outlet_disjoint",
+        "fold": 2,
+        "n": 856,
+        "accuracy": 0.697429906542056,
+        "balanced_accuracy": 0.698504162685956,
+        "macro_f1": 0.6906198236969496,
+        "weighted_f1": 0.6902980874995429,
+        "precision": 0.7885906040268457,
+        "recall": 0.5452436194895591,
+        "f1": 0.644718792866941,
+        "roc_auc": 0.8313743687730313
+      },
+      {
+        "model": "densenet121",
+        "protocol": "outlet_disjoint",
+        "fold": 3,
+        "n": 608,
+        "accuracy": 0.7483552631578947,
+        "balanced_accuracy": 0.7499134311561269,
+        "macro_f1": 0.7340522552554012,
+        "weighted_f1": 0.7336464961659687,
+        "precision": 0.6666666666666666,
+        "recall": 0.9867549668874172,
+        "f1": 0.7957276368491322,
+        "roc_auc": 0.8451066961000736
+      },
+      {
+        "model": "densenet121",
+        "protocol": "outlet_disjoint",
+        "fold": 4,
+        "n": 918,
+        "accuracy": 0.8856209150326797,
+        "balanced_accuracy": 0.8906332724402237,
+        "macro_f1": 0.8856099202153225,
+        "weighted_f1": 0.8855317348474488,
+        "precision": 0.9617224880382776,
+        "recall": 0.8187372708757638,
+        "f1": 0.8844884488448845,
+        "roc_auc": 0.9648807337699196
+      }
+    ]
+  },
+  "random_split": {
+    "accuracy": 0.9712,
+    "macro_f1": 0.9712351945854484,
+    "balanced_accuracy": 0.9713714665322766,
+    "roc_auc": 0.99434187016081,
+    "shortcut_gap": 0.2682
+  },
+  "tier_recall": {
+    "1": 0.7152,
+    "2": 0.7586,
+    "3": 0.2975
+  },
+  "genre_macro_f1": {
+    "BIZ": 0.6504,
+    "CRM": 0.6796,
+    "DIS": 0.6474,
+    "ENT": 0.7612,
+    "HLT": 0.6599,
+    "INT": 0.7007,
+    "POL": 0.6356,
+    "SPT": 0.7156
+  },
+  "complexity": {
+    "params_M": 6.956,
+    "gflops": 2.865,
+    "inference_ms_paper": 27.59
+  }
+}

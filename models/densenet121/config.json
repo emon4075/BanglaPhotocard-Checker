@@ -1,0 +1,120 @@
+{
+  "model_key": "densenet121",
+  "display_name": "DenseNet-121",
+  "family": "CNN",
+  "timm_architecture": "densenet121",
+  "num_classes": 2,
+  "id2label": {
+    "0": "Real",
+    "1": "Fake"
+  },
+  "label2id": {
+    "Real": 0,
+    "Fake": 1
+  },
+  "protocols": {
+    "outlet_disjoint": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "random": [
+      0
+    ]
+  },
+  "fold_heldout_outlets": {
+    "0": [
+      "KK",
+      "BK",
+      "ST",
+      "BS"
+    ],
+    "1": [
+      "DS",
+      "DES",
+      "IT",
+      "GV"
+    ],
+    "2": [
+      "PA",
+      "PU",
+      "RT",
+      "XX"
+    ],
+    "3": [
+      "JM",
+      "JO",
+      "JG"
+    ],
+    "4": [
+      "CH",
+      "CB",
+      "SM",
+      "MB"
+    ]
+  },
+  "preprocessing": {
+    "resize_short_side": 255,
+    "crop_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "exported_checkpoints": {
+    "outlet_disjoint": {
+      "0": {
+        "epoch": 13,
+        "best_val_macro_f1": 0.7243787354513997,
+        "safetensors_bytes": 28242376,
+        "onnx_bytes": 28218632,
+        "onnx_max_diff": 1.0728836059570312e-06
+      },
+      "1": {
+        "epoch": 6,
+        "best_val_macro_f1": 0.6378713060787016,
+        "safetensors_bytes": 28242376,
+        "onnx_bytes": 28218632,
+        "onnx_max_diff": 2.384185791015625e-07
+      },
+      "2": {
+        "epoch": 2,
+        "best_val_macro_f1": 0.7859084852545885,
+        "safetensors_bytes": 28242376,
+        "onnx_bytes": 28218632,
+        "onnx_max_diff": 4.76837158203125e-07
+      },
+      "3": {
+        "epoch": 5,
+        "best_val_macro_f1": 0.8653303218520609,
+        "safetensors_bytes": 28242376,
+        "onnx_bytes": 28218632,
+        "onnx_max_diff": 2.8312206268310547e-07
+      },
+      "4": {
+        "epoch": 0,
+        "best_val_macro_f1": 0.6890131712259372,
+        "safetensors_bytes": 28242376,
+        "onnx_bytes": 28218632,
+        "onnx_max_diff": 1.1920928955078125e-06
+      }
+    },
+    "random": {
+      "0": {
+        "epoch": 6,
+        "best_val_macro_f1": 0.976350271652285,
+        "safetensors_bytes": 28242376,
+        "onnx_bytes": 28218632,
+        "onnx_max_diff": 1.7136335372924805e-07
+      }
+    }
+  }
+}

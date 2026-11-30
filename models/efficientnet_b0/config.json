@@ -1,0 +1,76 @@
+{
+  "model_key": "efficientnet_b0",
+  "display_name": "EfficientNet-B0",
+  "family": "CNN",
+  "timm_architecture": "efficientnet_b0",
+  "num_classes": 2,
+  "id2label": {
+    "0": "Real",
+    "1": "Fake"
+  },
+  "label2id": {
+    "Real": 0,
+    "Fake": 1
+  },
+  "protocols": {
+    "random": [
+      0
+    ]
+  },
+  "fold_heldout_outlets": {
+    "0": [
+      "KK",
+      "BK",
+      "ST",
+      "BS"
+    ],
+    "1": [
+      "DS",
+      "DES",
+      "IT",
+      "GV"
+    ],
+    "2": [
+      "PA",
+      "PU",
+      "RT",
+      "XX"
+    ],
+    "3": [
+      "JM",
+      "JO",
+      "JG"
+    ],
+    "4": [
+      "CH",
+      "CB",
+      "SM",
+      "MB"
+    ]
+  },
+  "preprocessing": {
+    "resize_short_side": 255,
+    "crop_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "exported_checkpoints": {
+    "random": {
+      "0": {
+        "epoch": 12,
+        "best_val_macro_f1": 0.9746603545838219,
+        "safetensors_bytes": 16241592,
+        "onnx_bytes": 16015104,
+        "onnx_max_diff": 7.033348083496094e-06
+      }
+    }
+  }
+}

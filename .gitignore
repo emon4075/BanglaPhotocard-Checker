@@ -1,0 +1,16 @@
+# Python & runtime caches
+__pycache__/
+*.pyc
+*.pyo
+.gradio/
+.env
+
+# Large model weights and checkpoints (hosted on Hugging Face Hub, not GitHub)
+checkpoints/
+models/**/*.safetensors
+models/**/*.onnx
+models/**/*.onnx.data
+models/**/*.bin
+models/**/*.pt
+models/**/*.ckpt
+*.part

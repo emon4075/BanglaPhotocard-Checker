@@ -1,0 +1,9 @@
+model,params_M,gflops,inference_ms
+resnet50,23.512,4.109,11.507
+densenet121,6.956,2.865,27.59
+efficientnet_b0,4.01,0.398,11.249
+efficientnet_b3,10.699,0.987,17.466
+convnext_tiny,27.822,4.47,7.346
+vit_b16,85.8,16.867,15.042
+deit_small,21.666,4.25,5.641
+swin_tiny,27.521,4.508,11.988
