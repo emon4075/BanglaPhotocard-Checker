@@ -142,6 +142,32 @@
 
   const $ = (id) => document.getElementById(id);
 
+  const ICONS = {
+    real: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+    fake: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+    file: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+    ruler: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>`,
+    empty: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+  };
+
+  function syncThemeButton() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    $("theme-icon-moon").style.display = isDark ? "none" : "inline";
+    $("theme-icon-sun").style.display = isDark ? "inline" : "none";
+    $("theme-label").textContent = isDark ? "Light" : "Dark";
+    $("theme-toggle").setAttribute("aria-pressed", isDark ? "true" : "false");
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("bfc-theme", next);
+    } catch (_) {}
+    syncThemeButton();
+  }
+
   function escapeHtml(val) {
     return String(val ?? "")
       .replace(/&/g, "&amp;")
@@ -371,7 +397,7 @@
     return `
       <div class="verdict-card ${isFake ? "fake" : "real"} animate-in">
         <div class="verdict-top">
-          <span class="verdict-title">${escapeHtml(title)}</span>
+          <span class="verdict-title">${isFake ? ICONS.fake : ICONS.real}<span>${escapeHtml(title)}</span></span>
           <span class="verdict-badge">${strength}</span>
         </div>
         <div class="verdict-main">${isFake ? "Fabricated (Fake)" : "Authentic (Real)"} (${(conf * 100).toFixed(1)}%)</div>
@@ -394,8 +420,11 @@
       bandNote = `Cards wider than 526 px on the short side come mostly from fake outlets in BanglaFakeCard. Outlet-disjoint training uses ResolutionJitter to limit resampling cues.`;
     }
     return `
-      <div class="info-box">
-        <p><b>Image dimensions:</b> <code>${w} x ${h} px</code> (aspect ratio <code>${aspect}</code>), resized to <code>${RESIZE_SHORT} px</code> on the short side and center-cropped to <code>${IMAGE_SIZE} x ${IMAGE_SIZE} px</code>.</p>
+      <div class="info-box animate-in">
+        <div class="diag-head">
+          ${ICONS.ruler}
+          <p><b>Image dimensions:</b> <code>${w} x ${h} px</code> (aspect ratio <code>${aspect}</code>), resized to <code>${RESIZE_SHORT} px</code> on the short side and center-cropped to <code>${IMAGE_SIZE} x ${IMAGE_SIZE} px</code>.</p>
+        </div>
         <p>${bandNote}</p>
       </div>`;
   }
@@ -596,7 +625,7 @@
       prev.style.display = "block";
       $("dropzone-hint").style.display = "none";
       const meta = $("file-meta");
-      meta.textContent = `${currentFileLabel} (${img.naturalWidth} x ${img.naturalHeight} px)`;
+      meta.innerHTML = `${ICONS.file}<span>${escapeHtml(currentFileLabel)} (${img.naturalWidth} x ${img.naturalHeight} px)</span>`;
       meta.className = "file-meta visible";
       $("resolution-area").innerHTML = resolutionDiagnosticsHtml(img);
       runPrediction();
@@ -628,7 +657,7 @@
     $("breakdown-section").style.display = "none";
     $("breakdown-table").innerHTML = "";
     $("resolution-area").innerHTML = "";
-    $("verdict-area").innerHTML = `<div class="empty-result"><p style="margin:0 0 8px 0;font-weight:600;color:#0f172a;">Upload a photocard on the left to run a check.</p><p style="margin:0;">First inference with a model downloads its ONNX weights from Hugging Face Hub and caches them in your browser. Choose Outlet-disjoint for unseen news outlets, Random split for the 19 BanglaFakeCard outlets, or Compare both to inspect protocol differences.</p></div>`;
+    $("verdict-area").innerHTML = `<div class="empty-result"><p class="empty-lead">${ICONS.empty}<span>Upload a photocard on the left to run a check.</span></p><p style="margin:0;">First inference with a model downloads its ONNX weights from Hugging Face Hub and caches them in your browser. Choose Outlet-disjoint for unseen news outlets, Random split for the 19 BanglaFakeCard outlets, or Compare both to inspect protocol differences.</p></div>`;
     setStatus("");
   }
 
@@ -711,16 +740,18 @@
 
     $("predict-btn").addEventListener("click", runPrediction);
     $("clear-btn").addEventListener("click", clearImage);
+    $("theme-toggle").addEventListener("click", toggleTheme);
     $("copy-bib-btn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText($("bibtex-block").textContent);
-        $("copy-bib-btn").textContent = "Copied";
-        setTimeout(() => { $("copy-bib-btn").textContent = "Copy BibTeX"; }, 1800);
+        $("copy-bib-label").textContent = "Copied";
+        setTimeout(() => { $("copy-bib-label").textContent = "Copy BibTeX"; }, 1800);
       } catch {
         setStatus("Clipboard copy blocked by browser permissions.", true);
       }
     });
 
+    syncThemeButton();
     updateControls();
     initStaticData();
   }

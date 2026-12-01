@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BanglaPhotocard Checker</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("bfc-theme");
+        const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      } catch (_) {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
 </head>
@@ -12,26 +21,68 @@
     <header class="app-header">
       <div class="header-top">
         <div>
-          <h1>BanglaPhotocard Checker</h1>
+          <div class="brand-row">
+            <span class="brand-badge" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <h1>BanglaPhotocard Checker</h1>
+          </div>
           <p>
             Test Bengali news photocards with models from the BanglaFakeCard benchmark (ICCIT 2026).
             Models run locally in your browser with ONNX Runtime Web, so uploaded images never leave your device.
           </p>
         </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg id="theme-icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="theme-icon-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
       </div>
       <div class="header-links">
-        <a class="pill-link" href="https://doi.org/10.7910/DVN/W8K5BE" target="_blank" rel="noopener">Dataset (Harvard Dataverse)</a>
-        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-densenet121" target="_blank" rel="noopener">DenseNet-121</a>
-        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-resnet50" target="_blank" rel="noopener">ResNet-50</a>
-        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-swin-tiny" target="_blank" rel="noopener">Swin-Tiny</a>
-        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-efficientnet-b0" target="_blank" rel="noopener">EfficientNet-B0</a>
+        <a class="pill-link" href="https://doi.org/10.7910/DVN/W8K5BE" target="_blank" rel="noopener">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          Dataset (Harvard Dataverse)
+        </a>
+        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-densenet121" target="_blank" rel="noopener">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          DenseNet-121
+        </a>
+        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-resnet50" target="_blank" rel="noopener">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          ResNet-50
+        </a>
+        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-swin-tiny" target="_blank" rel="noopener">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Swin-Tiny
+        </a>
+        <a class="pill-link" href="https://huggingface.co/emon4075/banglafakecard-efficientnet-b0" target="_blank" rel="noopener">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          EfficientNet-B0
+        </a>
       </div>
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="checker" type="button">Photocard checker</button>
-      <button class="tab-btn" data-tab="benchmark" type="button">Model guide and results</button>
-      <button class="tab-btn" data-tab="paper" type="button">About and citation</button>
+      <button class="tab-btn active" data-tab="checker" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Photocard checker</span>
+      </button>
+      <button class="tab-btn" data-tab="benchmark" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        <span>Model guide and results</span>
+      </button>
+      <button class="tab-btn" data-tab="paper" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>About and citation</span>
+      </button>
     </nav>
 
     <!-- Tab 1: Photocard Checker -->
@@ -42,6 +93,13 @@
           <div>
             <div id="dropzone" class="dropzone" tabindex="0">
               <div id="dropzone-hint">
+                <div class="upload-icon-wrap" aria-hidden="true">
+                  <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
                 <div class="upload-title">Upload a Bengali news photocard</div>
                 <div class="upload-sub">
                   Drop a PNG, JPG, or WebP file here, click to browse, or paste from your clipboard.
@@ -54,8 +112,14 @@
           </div>
 
           <div class="btn-row">
-            <button id="predict-btn" class="btn-primary" type="button">Run check</button>
-            <button id="clear-btn" class="btn-secondary" type="button">Clear</button>
+            <button id="predict-btn" class="btn-primary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <span>Run check</span>
+            </button>
+            <button id="clear-btn" class="btn-secondary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Clear</span>
+            </button>
           </div>
           <div id="status-bar" class="status-bar">
             <span class="status-spinner" aria-hidden="true"></span>
@@ -110,7 +174,10 @@
         <div class="card stack">
           <div id="verdict-area">
             <div class="empty-result">
-              <p style="margin:0 0 8px 0;font-weight:600;color:#0f172a;">Upload a photocard on the left to run a check.</p>
+              <p class="empty-lead">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Upload a photocard on the left to run a check.
+              </p>
               <p style="margin:0;">
                 First inference with a model downloads its ONNX weights from Hugging Face Hub and caches them in your browser.
                 Choose Outlet-disjoint for unseen news outlets, Random split for the 19 BanglaFakeCard outlets, or Compare both to inspect protocol differences.
@@ -146,13 +213,19 @@
     <section id="tab-benchmark" class="tab-panel">
       <div class="stack">
         <div class="card">
-          <h2 class="section-title">Which model fits your image?</h2>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Which model fits your image?
+          </h2>
           <p class="section-sub">Match a protocol and architecture to what you are testing.</p>
           <div id="decision-guide-table" class="table-wrap"></div>
         </div>
 
         <div class="card">
-          <h2 class="section-title">Outlet-disjoint leaderboard (5-fold cross-validation)</h2>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            Outlet-disjoint leaderboard (5-fold cross-validation)
+          </h2>
           <p class="section-sub">
             A 16-bin colour histogram reaches 0.682 macro-F1 on the same folds. Only DenseNet-121 (0.697) and ResNet-50 (0.695) exceed it, and they are statistically tied (<code>p = 0.966</code>).
           </p>
@@ -160,7 +233,10 @@
         </div>
 
         <div class="card">
-          <h2 class="section-title">Shortcut gap across protocols (accuracy)</h2>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+            Shortcut gap across protocols (accuracy)
+          </h2>
           <p class="section-sub">
             On a random split, a classifier reading only image width, height, and file size (zero pixels read) reaches 93.8%, and neural models reach 92.2% to 97.1%. Holding out outlets drops accuracy by 25.3 to 40.8 points.
           </p>
@@ -169,14 +245,20 @@
 
         <div class="grid-2">
           <div class="card">
-            <h2 class="section-title">Recall by credibility tier (outlet-disjoint)</h2>
+            <h2 class="section-title">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              Recall by credibility tier (outlet-disjoint)
+            </h2>
             <p class="section-sub">
               Tier 1 holds authentic cards, Tier 2 holds branded satire outlets, and Tier 3 holds unbranded generic fakes (<code>XX</code>, Fold 2). Every model loses roughly half its recall when branding is absent.
             </p>
             <div id="tier-wrap" class="table-wrap"></div>
           </div>
           <div class="card">
-            <h2 class="section-title">Architecture complexity</h2>
+            <h2 class="section-title">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+              Architecture complexity
+            </h2>
             <p class="section-sub">
               Larger capacity does not translate to better unseen-outlet generalization: DenseNet-121 (7.0M parameters) leads while ViT-B/16 (85.8M parameters) trails by 0.128 macro-F1.
             </p>
@@ -185,7 +267,10 @@
         </div>
 
         <div class="card">
-          <h2 class="section-title">Per-genre macro-F1 (outlet-disjoint)</h2>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Per-genre macro-F1 (outlet-disjoint)
+          </h2>
           <p class="section-sub">
             International news (<code>INT</code>) is the most consistent genre across models (0.664 to 0.721), while disaster (<code>DIS</code>) and politics (<code>POL</code>) are the hardest.
           </p>
@@ -198,7 +283,10 @@
     <section id="tab-paper" class="tab-panel">
       <div class="card stack">
         <div>
-          <h2 class="section-title">Key findings from the benchmark (ICCIT 2026)</h2>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Key findings from the benchmark (ICCIT 2026)
+          </h2>
           <ol style="padding-left:20px;margin:8px 0 0 0;">
             <li>Every outlet in BanglaFakeCard is either 100% authentic or 100% fabricated. On a random split, models memorize mastheads and image resolution to reach 92.2% to 97.1% accuracy. Holding out full parody pairs (<code>KK/BK</code>, <code>DS/DES</code>, <code>PA/PU</code>, <code>JM/JO</code>, <code>CH/CB</code>) drops macro-F1 to 0.481 to 0.697.</li>
             <li>Outlet-level bootstrap confidence intervals place the 0.682 colour-histogram baseline inside the 95% interval of seven of the eight tested models. Only ConvNeXt-Tiny sits outside that interval, and it sits below it.</li>
@@ -209,7 +297,10 @@
         </div>
 
         <div>
-          <h2 class="section-title">Hosted model repositories</h2>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Hosted model repositories
+          </h2>
           <ul style="padding-left:20px;margin:8px 0 0 0;">
             <li><a href="https://huggingface.co/emon4075/banglafakecard-densenet121" target="_blank" rel="noopener"><code>emon4075/banglafakecard-densenet121</code></a>: outlet-disjoint (folds 0 to 4) and random split (<code>safetensors</code> and <code>onnx</code>)</li>
             <li><a href="https://huggingface.co/emon4075/banglafakecard-resnet50" target="_blank" rel="noopener"><code>emon4075/banglafakecard-resnet50</code></a>: outlet-disjoint (folds 0 to 4) (<code>safetensors</code> and <code>onnx</code>)</li>
@@ -219,7 +310,10 @@
         </div>
 
         <div>
-          <h2 class="section-title">Dataset access and licensing</h2>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Dataset access and licensing
+          </h2>
           <ul style="padding-left:20px;margin:8px 0 0 0;">
             <li>Annotations, transcriptions, split files, and out-of-fold predictions are published under CC BY 4.0 on <a href="https://doi.org/10.7910/DVN/W8K5BE" target="_blank" rel="noopener">Harvard Dataverse (DOI: 10.7910/DVN/W8K5BE)</a>.</li>
             <li>The 3,962 photocard images are available for academic and non-commercial research upon request because copyright in the cards remains with the originating news outlets.</li>
@@ -228,9 +322,15 @@
         </div>
 
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h2 class="section-title" style="margin:0;">BibTeX citation</h2>
-            <button id="copy-bib-btn" class="btn-secondary" type="button" style="padding:6px 12px;font-size:0.82rem;">Copy BibTeX</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <h2 class="section-title" style="margin:0;">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+              BibTeX citation
+            </h2>
+            <button id="copy-bib-btn" class="btn-secondary" type="button" style="min-height:36px;padding:6px 12px;font-size:0.82rem;">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copy-bib-label">Copy BibTeX</span>
+            </button>
           </div>
           <pre id="bibtex-block" class="bibtex">@misc{banglafakecard,
   author    = {Emon, Md Abdullah Al Mamun and Ali, Emran and Al Mahmud, Saad and Faruk, Omar and Fahim, Faysal and Alam Patwary, M. Jamshed},
