@@ -15,23 +15,21 @@ CUSTOM_CSS = """
     margin-bottom: 6px;
 }
 .bfc-eyebrow {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    font-weight: 500;
     color: #71717a;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 .bfc-masthead h1 {
     margin: 0;
-    font-size: 1.4rem;
-    font-weight: 600;
+    font-size: 1.55rem;
+    font-weight: 700;
     letter-spacing: -0.02em;
     color: #111113;
 }
 .bfc-masthead p {
     margin: 5px 0 0 0;
-    font-size: 0.88rem;
+    font-size: 0.94rem;
     color: #3f3f46;
     line-height: 1.5;
 }
@@ -46,23 +44,21 @@ CUSTOM_CSS = """
     margin-bottom: 4px;
 }
 .bfc-section-code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+    font-weight: 600;
     color: #71717a;
     margin-top: 14px;
 }
 .bfc-section-head {
     margin: 2px 0 3px 0;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
     color: #111113;
 }
 .bfc-section-sub {
     margin: 0 0 8px 0;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: #3f3f46;
     line-height: 1.5;
 }
@@ -72,15 +68,13 @@ CUSTOM_CSS = """
     border: 1px solid #e4e4e7;
     background: #f8f8f9;
     color: #3f3f46;
-    font-size: 0.88rem;
+    font-size: 0.92rem;
 }
 .bfc-empty-kicker {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    font-weight: 600;
     color: #71717a;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 .bfc-diag-box {
     padding: 14px 16px;
@@ -95,14 +89,14 @@ CUSTOM_CSS = """
     align-items: baseline;
     flex-wrap: wrap;
     gap: 8px;
-    font-size: 0.84rem;
+    font-size: 0.9rem;
     font-weight: 600;
     margin-bottom: 8px;
 }
 .bfc-diag-dims {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11.5px;
+    font-size: 0.82rem;
     font-weight: 400;
+    font-variant-numeric: tabular-nums;
     color: #71717a;
 }
 .bfc-scale-track {
@@ -129,12 +123,12 @@ CUSTOM_CSS = """
 .bfc-scale-labels {
     display: flex;
     justify-content: space-between;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 10.5px;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
     color: #71717a;
     margin-bottom: 8px;
 }
-.bfc-diag-note { margin: 0; font-size: 0.82rem; color: #3f3f46; line-height: 1.5; }
+.bfc-diag-note { margin: 0; font-size: 0.88rem; color: #3f3f46; line-height: 1.5; }
 .bfc-verdict-card {
     padding: 15px 17px;
     border-radius: 6px;
@@ -153,21 +147,18 @@ CUSTOM_CSS = """
     margin-bottom: 6px;
 }
 .bfc-verdict-title {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    font-size: 0.84rem;
+    font-weight: 500;
     color: #71717a;
 }
 .bfc-verdict-badge {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 4px;
     border: 1px solid #e4e4e7;
     background: #f8f8f9;
     color: #3f3f46;
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 0.78rem;
+    font-weight: 600;
 }
 .bfc-verdict-card.bfc-real .bfc-verdict-badge.bfc-high {
     background: #f0fdf4;
@@ -187,24 +178,24 @@ CUSTOM_CSS = """
     margin-bottom: 10px;
 }
 .bfc-verdict-label {
-    font-size: 1.3rem;
-    font-weight: 600;
+    font-size: 1.4rem;
+    font-weight: 700;
     letter-spacing: -0.02em;
 }
 .bfc-verdict-card.bfc-real .bfc-verdict-label { color: #14532d; }
 .bfc-verdict-card.bfc-fake .bfc-verdict-label { color: #7f1d1d; }
 .bfc-verdict-score {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 1.3rem;
-    font-weight: 600;
+    font-size: 1.4rem;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: #111113;
 }
 .bfc-split-labels {
     display: flex;
     justify-content: space-between;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11.5px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: #3f3f46;
     margin-bottom: 4px;
 }
@@ -228,8 +219,8 @@ CUSTOM_CSS = """
     background: #ffffff;
 }
 .bfc-verdict-sub {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11.5px;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
     color: #71717a;
 }
 .bfc-delta-strip {
@@ -655,8 +646,8 @@ demo = build_app()
 if __name__ == "__main__":
     demo.launch(
         theme=gr.themes.Monochrome(
-            font=[gr.themes.GoogleFont("IBM Plex Sans"), "ui-sans-serif", "system-ui", "sans-serif"],
-            font_mono=[gr.themes.GoogleFont("IBM Plex Mono"), "ui-monospace", "monospace"],
+            font=[gr.themes.GoogleFont("STIX Two Text"), "Times New Roman", "Times", "Georgia", "serif"],
+            font_mono=[gr.themes.GoogleFont("Source Code Pro"), "Consolas", "Courier New", "monospace"],
         ),
         css=CUSTOM_CSS,
     )

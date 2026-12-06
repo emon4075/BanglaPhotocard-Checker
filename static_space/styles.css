@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "STIX Two Text", "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Source Code Pro", Consolas, "Courier New", ui-monospace, monospace;
 
   --bg: #ffffff;
   --surface: #ffffff;
@@ -97,7 +97,7 @@ html[data-theme="dark"] {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
   background: var(--bg);
   color: var(--text);
@@ -162,27 +162,24 @@ summary:focus-visible,
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .masthead h1 {
   margin: 0;
-  font-size: 1.4rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
   color: var(--text);
 }
 
 .masthead-desc {
   margin: 5px 0 0;
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   color: var(--text-secondary);
   max-width: 660px;
 }
@@ -295,13 +292,14 @@ summary:focus-visible,
 }
 
 .mono-pill {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 2px 7px;
+  padding: 2px 8px;
   white-space: nowrap;
 }
 
@@ -415,8 +413,8 @@ summary:focus-visible,
 }
 
 .file-meta-text {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -474,14 +472,13 @@ summary:focus-visible,
 }
 
 .field-label {
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text);
 }
 
 .field-hint {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
@@ -589,18 +586,15 @@ select.select-input:disabled {
 }
 
 .spec-key {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--muted);
   margin-bottom: 2px;
 }
 
 .spec-val {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -665,8 +659,8 @@ select.select-input:disabled {
 }
 
 .status-text {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -679,8 +673,8 @@ select.select-input:disabled {
 }
 
 .status-pct {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -772,11 +766,9 @@ select.select-input:disabled {
 }
 
 .note-label {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
   margin-bottom: 4px;
 }
 
@@ -789,24 +781,22 @@ select.select-input:disabled {
 }
 
 .empty-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--muted);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .empty-title {
   margin: 0 0 6px;
-  font-size: 1rem;
+  font-size: 1.08rem;
   font-weight: 600;
   color: var(--text);
 }
 
 .empty-copy {
   margin: 0 0 18px;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
   max-width: 580px;
 }
@@ -822,7 +812,7 @@ select.select-input:disabled {
   gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 0.83rem;
+  font-size: 0.88rem;
 }
 
 .mode-index-row:last-child {
@@ -831,9 +821,8 @@ select.select-input:disabled {
 }
 
 .mode-index-row dt {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -886,18 +875,15 @@ select.select-input:disabled {
 }
 
 .verdict-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.84rem;
+  font-weight: 500;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
 }
 
 .conf-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  padding: 2px 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   color: var(--text-secondary);
@@ -925,8 +911,8 @@ select.select-input:disabled {
 }
 
 .verdict-label {
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.45rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
 }
@@ -940,9 +926,8 @@ select.select-input:disabled {
 }
 
 .verdict-score {
-  font-family: var(--font-mono);
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.45rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
@@ -955,8 +940,8 @@ select.select-input:disabled {
 .split-prob-labels {
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 0.84rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
   margin-bottom: 5px;
@@ -993,8 +978,8 @@ select.select-input:disabled {
 }
 
 .verdict-foot {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -1008,13 +993,13 @@ select.select-input:disabled {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface-subtle);
-  font-size: 0.83rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
 }
 
 .delta-strip strong {
-  font-family: var(--font-mono);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
@@ -1034,14 +1019,13 @@ select.select-input:disabled {
 
 .block-title {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--text);
 }
 
 .block-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
@@ -1056,7 +1040,7 @@ select.select-input:disabled {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
 }
 
 th, td {
@@ -1072,12 +1056,9 @@ tbody tr:last-child td {
 
 th {
   background: var(--table-head);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 tbody tr:hover {
@@ -1086,14 +1067,11 @@ tbody tr:hover {
 
 td.num, th.num {
   text-align: right;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
 }
 
 td.mono {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 td.wrap {
@@ -1103,11 +1081,8 @@ td.wrap {
 
 tr.group-divider td {
   background: var(--surface-subtle);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 0.8rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--muted);
   padding: 6px 12px;
 }
@@ -1117,8 +1092,8 @@ tr.baseline-row td {
 }
 
 .rank-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
   margin-right: 6px;
 }
@@ -1126,10 +1101,9 @@ tr.baseline-row td {
 .hosted-tag {
   display: inline-block;
   margin-left: 6px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  padding: 1px 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 6px;
   border-radius: 3px;
   border: 1px solid var(--border-strong);
   color: var(--text-secondary);
@@ -1139,10 +1113,9 @@ tr.baseline-row td {
 
 .vote-tag {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.78rem;
   font-weight: 600;
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: var(--radius-sm);
 }
 
@@ -1204,14 +1177,14 @@ tr.baseline-row td {
 }
 
 .diag-title {
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text);
 }
 
 .diag-dims {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
@@ -1258,14 +1231,14 @@ tr.baseline-row td {
   justify-content: space-between;
   gap: 8px;
   margin-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
 .diag-note {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -1309,26 +1282,23 @@ tr.baseline-row td {
 
 .section-code {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--muted);
-  margin-bottom: 2px;
+  margin-bottom: 1px;
 }
 
 .section-head h2 {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.18rem;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text);
 }
 
 .section-desc {
   margin: 4px 0 0;
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
   max-width: 780px;
 }
@@ -1384,12 +1354,9 @@ tr.baseline-row td {
 }
 
 .aside-head {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.88rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--muted);
+  color: var(--text);
   margin-bottom: 10px;
 }
 
@@ -1458,8 +1425,8 @@ pre.bibtex {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 

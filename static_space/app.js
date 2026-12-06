@@ -292,11 +292,11 @@
     if (mode === "outlet_disjoint") {
       tag.textContent = "Recommended for unseen outlets";
       brief.textContent = "5-fold CV holding out complete parody pairs with ResolutionJitter.";
-      guide.innerHTML = `<div class="note-label">Protocol notes</div><p>Training holds out entire news outlets and their parody pairs (such as Kaler Kontho and Baler Kontho) from each test fold, and applies <code>ResolutionJitter</code> to curb scale shortcuts. On unseen outlets, top backbones reach <code>0.677–0.697</code> macro-F1 (near the <code>0.682</code> colour-histogram baseline), and unbranded Tier-3 recall drops to <code>25.5%–33.0%</code>.</p>`;
+      guide.innerHTML = `<div class="note-label">Protocol notes</div><p>Training holds out entire news outlets and their parody pairs (such as Kaler Kontho and Baler Kontho) from each test fold, and applies <code>ResolutionJitter</code> to curb scale shortcuts. On unseen outlets, top backbones reach 0.677–0.697 macro-F1 (near the 0.682 colour-histogram baseline), and unbranded Tier-3 recall drops to 25.5%–33.0%.</p>`;
     } else if (mode === "random") {
       tag.textContent = "19 seen BanglaFakeCard outlets";
       brief.textContent = "70/15/15 stratified split; sensitive to masthead and image-size cues.";
-      guide.innerHTML = `<div class="note-label">Protocol notes</div><p>Trained on a 70/15/15 random split where all 19 dataset outlets appear in both training and test sets. Accuracy reaches <code>95.6%–97.1%</code> largely via outlet mastheads and image dimensions (a zero-pixel metadata classifier reaches <code>91.8%–93.8%</code>). Use this regime for seen outlets or to inspect shortcut inflation.</p>`;
+      guide.innerHTML = `<div class="note-label">Protocol notes</div><p>Trained on a 70/15/15 random split where all 19 dataset outlets appear in both training and test sets. Accuracy reaches 95.6%–97.1% largely via outlet mastheads and image dimensions (a zero-pixel metadata classifier reaches 91.8%–93.8%). Use this regime for seen outlets or to inspect shortcut inflation.</p>`;
     } else {
       tag.textContent = "Side-by-side protocol audit";
       brief.textContent = "Runs top-3 outlet-disjoint (15 folds) alongside top-3 random-split (3 models).";
@@ -321,7 +321,7 @@
         { k: "Regimes", v: "OD vs Rnd" },
         { k: "Max fetch", v: formatMb(totalMb, true) },
       ];
-      noteHtml = `<div class="note-label">Comparison scope</div><p>Compares the outlet-disjoint top-3 (DenseNet-121, ResNet-50, Swin-Tiny) against the random-split top-3 (DenseNet-121, EfficientNet-B0, Swin-Tiny). ResNet-50 ties Swin-Tiny at <code>95.60%</code> random-split accuracy (<code>0.9933</code> vs. <code>0.9945</code> AUC).</p>`;
+      noteHtml = `<div class="note-label">Comparison scope</div><p>Compares the outlet-disjoint top-3 (DenseNet-121, ResNet-50, Swin-Tiny) against the random-split top-3 (DenseNet-121, EfficientNet-B0, Swin-Tiny). ResNet-50 ties Swin-Tiny at 95.60% random-split accuracy (0.9933 vs. 0.9945 AUC).</p>`;
     } else if (archKey === "top3_consensus") {
       if (mode === "outlet_disjoint") {
         const totalMb = (ARCH.densenet121.onnxMb + ARCH.resnet50.onnxMb + ARCH.swin_tiny.onnxMb) * 5;
@@ -353,7 +353,7 @@
           { k: "Params", v: `${spec.paramsM.toFixed(2)}M` },
           { k: "Weights", v: `${formatMb(spec.onnxMb * nFolds, true)}${nFolds > 1 ? " (5×)" : ""}` },
         ];
-        noteHtml = `<div class="note-label">${escapeHtml(spec.label)} (${escapeHtml(spec.family)})</div><p>${escapeHtml(p.summary)} 95% outlet-bootstrap CI: <code>${p.ci}</code>; Tier-1 / Tier-2 / Tier-3 recall: <code>${p.t1}</code> / <code>${p.t2}</code> / <code>${p.t3}</code>.</p>`;
+        noteHtml = `<div class="note-label">${escapeHtml(spec.label)} (${escapeHtml(spec.family)})</div><p>${escapeHtml(p.summary)} 95% outlet-bootstrap CI: ${p.ci}; Tier-1 / Tier-2 / Tier-3 recall: ${p.t1} / ${p.t2} / ${p.t3}.</p>`;
       } else {
         cells = [
           { k: "Accuracy", v: p.acc },

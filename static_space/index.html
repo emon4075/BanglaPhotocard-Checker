@@ -15,7 +15,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
 </head>
@@ -215,7 +215,7 @@
             <span class="section-code">Table 1</span>
             <h2>Outlet-disjoint leaderboard (5-fold cross-validation)</h2>
             <p class="section-desc">
-              A 16-bin colour histogram reaches <code>0.682</code> macro-F1 on the same folds. Only DenseNet-121 (<code>0.697</code>) and ResNet-50 (<code>0.695</code>) exceed that floor, and the two are statistically tied (<code>p = 0.966</code>).
+              A 16-bin colour histogram reaches 0.682 macro-F1 on the same folds. Only DenseNet-121 (0.697) and ResNet-50 (0.695) exceed that floor, and the two are statistically tied (<em>p</em> = 0.966).
             </p>
           </div>
           <div id="table1-wrap" class="table-wrap"></div>
@@ -226,7 +226,7 @@
             <span class="section-code">Table 1b</span>
             <h2>Protocol comparison &amp; shortcut gap (accuracy)</h2>
             <p class="section-desc">
-              Under a random split, a classifier using only width, height, and file size (zero pixels read) reaches <code>93.8%</code>, and vision models reach <code>92.2%–97.1%</code>. Holding out full outlets drops neural accuracy by <code>25.3</code> to <code>40.8</code> points.
+              Under a random split, a classifier using only width, height, and file size (zero pixels read) reaches 93.8%, and vision models reach 92.2%–97.1%. Holding out full outlets drops neural accuracy by 25.3 to 40.8 points.
             </p>
           </div>
           <div id="ceiling-wrap" class="table-wrap"></div>
@@ -249,7 +249,7 @@
               <span class="section-code">Table 2</span>
               <h2>Architecture complexity</h2>
               <p class="section-desc">
-                Higher parameter count does not improve unseen-outlet generalization: DenseNet-121 (<code>7.0M</code>) leads while ViT-B/16 (<code>85.8M</code>) trails by <code>0.128</code> macro-F1.
+                Higher parameter count does not improve unseen-outlet generalization: DenseNet-121 (7.0M) leads while ViT-B/16 (85.8M) trails by 0.128 macro-F1.
               </p>
             </div>
             <div id="complexity-wrap" class="table-wrap"></div>
@@ -261,7 +261,7 @@
             <span class="section-code">Table 3b</span>
             <h2>Per-genre macro-F1 (outlet-disjoint)</h2>
             <p class="section-desc">
-              International news (<code>INT</code>) is the most consistent genre across backbones (<code>0.664–0.721</code>); disaster (<code>DIS</code>) and politics (<code>POL</code>) are the lowest.
+              International news (<code>INT</code>) is the most consistent genre across backbones (0.664–0.721); disaster (<code>DIS</code>) and politics (<code>POL</code>) are the lowest.
             </p>
           </div>
           <div id="genre-wrap" class="table-wrap"></div>
@@ -280,16 +280,16 @@
             </div>
             <ol class="findings-list">
               <li>
-                <strong>Outlet-level class confounding:</strong> Every outlet in BanglaFakeCard is either 100% authentic or 100% fabricated. On a random split, models memorize mastheads and image resolution to reach <code>92.2%–97.1%</code> accuracy. Holding out full parody pairs (<code>KK/BK</code>, <code>DS/DES</code>, <code>PA/PU</code>, <code>JM/JO</code>, <code>CH/CB</code>) lowers macro-F1 to <code>0.481–0.697</code>.
+                <strong>Outlet-level class confounding:</strong> Every outlet in BanglaFakeCard is either 100% authentic or 100% fabricated. On a random split, models memorize mastheads and image resolution to reach 92.2%–97.1% accuracy. Holding out full parody pairs (<code>KK/BK</code>, <code>DS/DES</code>, <code>PA/PU</code>, <code>JM/JO</code>, <code>CH/CB</code>) lowers macro-F1 to 0.481–0.697.
               </li>
               <li>
-                <strong>Near the colour-histogram floor:</strong> Outlet-level bootstrap confidence intervals place the <code>0.682</code> colour-histogram baseline inside the 95% interval of seven of the eight tested models; only ConvNeXt-Tiny lies outside it, below the floor.
+                <strong>Near the colour-histogram floor:</strong> Outlet-level bootstrap confidence intervals place the 0.682 colour-histogram baseline inside the 95% interval of seven of the eight tested models; only ConvNeXt-Tiny lies outside it, below the floor.
               </li>
               <li>
-                <strong>Masthead dependence across tiers:</strong> Mean recall across all eight backbones is <code>66.0%</code> on branded fakes (Tier 2) versus <code>31.9%</code> on unbranded fakes (Tier 3).
+                <strong>Masthead dependence across tiers:</strong> Mean recall across all eight backbones is 66.0% on branded fakes (Tier 2) versus 31.9% on unbranded fakes (Tier 3).
               </li>
               <li>
-                <strong>Resolution shortcut mitigation:</strong> Removing <code>ResolutionJitter</code> drops ResNet-50 from <code>0.695</code> to <code>0.665</code> macro-F1 and more than doubles its cross-fold standard deviation from <code>0.048</code> to <code>0.115</code>.
+                <strong>Resolution shortcut mitigation:</strong> Removing <code>ResolutionJitter</code> drops ResNet-50 from 0.695 to 0.665 macro-F1 and more than doubles its cross-fold standard deviation from 0.048 to 0.115.
               </li>
               <li>
                 <strong>Benchmark scope:</strong> This release covers image-only classification. OCR text extraction, multimodal fusion, and attribution overlays are outside the ICCIT 2026 image-only benchmark.
