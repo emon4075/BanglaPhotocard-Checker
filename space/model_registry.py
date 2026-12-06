@@ -306,61 +306,53 @@ def preprocess_image(image: Image.Image) -> torch.Tensor:
     return EVAL_TRANSFORM(image.convert("RGB")).unsqueeze(0)
 
 
-_ICON_RULER = (
-    "<svg class='bfc-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' "
-    "stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"
-    "<path d='M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z'/>"
-    "<path d='m14.5 12.5 2-2'/><path d='m11.5 9.5 2-2'/><path d='m8.5 6.5 2-2'/><path d='m17.5 15.5 2-2'/>"
-    "</svg>"
-)
-
-_ICON_SHIELD_CHECK = (
-    "<svg class='bfc-icon bfc-verdict-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' "
-    "stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"
-    "<path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/>"
-    "<path d='m9 12 2 2 4-4'/>"
-    "</svg>"
-)
-
-_ICON_ALERT_TRIANGLE = (
-    "<svg class='bfc-icon bfc-verdict-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' "
-    "stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"
-    "<path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/>"
-    "<path d='M12 9v4'/><path d='M12 17h.01'/>"
-    "</svg>"
-)
-
-
 def inspect_image_resolution(image: Image.Image) -> str:
     """Inspect uploaded dimensions against BanglaFakeCard's resolution skew."""
     w, h = image.size
     min_side = min(w, h)
     aspect = w / max(h, 1)
 
+    if min_side <= 478:
+        pin_pct = max(2.0, min(44.0, ((min_side - 150) / (478 - 150)) * 44.0))
+    elif min_side <= 526:
+        pin_pct = 44.0 + ((min_side - 478) / (526 - 478)) * 11.0
+    else:
+        pin_pct = min(98.0, 55.0 + ((min_side - 526) / (950 - 526)) * 43.0)
+
     if min_side < 478:
         note = (
-            f"Because the short side ({min_side} px) is under 478 px, it falls in the low-resolution "
-            "range where authentic cards cluster in BanglaFakeCard (206 to 526 px; no fake card in "
-            "the dataset is below 478 px). Outlet-disjoint models trained with ResolutionJitter to "
-            "reduce reliance on scale cues."
+            f"Short side ({min_side} px) sits in the low-resolution band where authentic cards cluster in "
+            "BanglaFakeCard (206–526 px; zero fake cards fall below 478 px). Outlet-disjoint models train "
+            "with ResolutionJitter to reduce reliance on scale cues."
         )
     elif min_side <= 526:
         note = (
-            f"The short side ({min_side} px) sits in the 478 to 526 px overlap zone shared by both "
-            "real and fake cards in the dataset."
+            f"Short side ({min_side} px) sits inside the 478–526 px overlap zone populated by both "
+            "authentic and fabricated cards in BanglaFakeCard."
         )
     else:
         note = (
-            "Cards wider than 526 px on the short side come mostly from fake outlets in "
-            "BanglaFakeCard. Outlet-disjoint training uses ResolutionJitter to limit resampling cues."
+            f"Short side ({min_side} px) exceeds 526 px, a range dominated by fabricated outlets in "
+            "BanglaFakeCard. Outlet-disjoint training applies ResolutionJitter to limit resampling cues."
         )
 
     return (
         "<div class='bfc-diag-box'>"
-        f"<div class='bfc-diag-head'>{_ICON_RULER}<span>Image dimensions and preprocessing</span></div>"
-        f"<p class='bfc-diag-dims'><code>{w} x {h} px</code> "
-        f"(aspect ratio <code>{aspect:.2f}</code>), resized to <code>{RESIZE_SHORT_SIDE} px</code> "
-        f"on the short side and center-cropped to <code>{IMAGE_SIZE} x {IMAGE_SIZE} px</code>.</p>"
+        "<div class='bfc-diag-head'>"
+        "<span>Image dimensions and preprocessing</span>"
+        f"<span class='bfc-diag-dims'>{w} × {h} px (aspect {aspect:.2f}) → {RESIZE_SHORT_SIDE} px → {IMAGE_SIZE}² crop</span>"
+        "</div>"
+        "<div class='bfc-scale-track'>"
+        "<div class='bfc-scale-real'></div>"
+        "<div class='bfc-scale-overlap'></div>"
+        "<div class='bfc-scale-fake'></div>"
+        f"<div class='bfc-scale-pin' style='left:{pin_pct:.1f}%'></div>"
+        "</div>"
+        "<div class='bfc-scale-labels'>"
+        "<span>&lt;478 px (Real)</span>"
+        "<span>478–526 (Overlap)</span>"
+        "<span>&gt;526 px (Fake)</span>"
+        "</div>"
         f"<p class='bfc-diag-note'>{note}</p>"
         "</div>"
     )
@@ -377,26 +369,41 @@ def _format_verdict_html(
     conf = max(p_real, p_fake)
     verdict = "Fabricated (Fake)" if is_fake else "Authentic (Real)"
     card_cls = "bfc-verdict-card bfc-fake" if is_fake else "bfc-verdict-card bfc-real"
-    icon_svg = _ICON_ALERT_TRIANGLE if is_fake else _ICON_SHIELD_CHECK
 
     margin = abs(p_fake - p_real)
     if margin >= 0.5:
         strength = "High confidence"
+        badge_cls = "bfc-verdict-badge bfc-high"
     elif margin >= 0.2:
-        strength = "Moderate confidence"
+        strength = "Moderate"
+        badge_cls = "bfc-verdict-badge"
     else:
         strength = "Borderline"
+        badge_cls = "bfc-verdict-badge"
 
-    spread_str = f" (fold SD: ±{std_fake:.1%})" if std_fake is not None else ""
+    real_pct = p_real * 100.0
+    fake_pct = p_fake * 100.0
+    spread_str = f"SD ±{std_fake:.1%} · " if std_fake is not None else ""
     return (
         f"<div class='{card_cls}'>"
         "<div class='bfc-verdict-top'>"
         f"<span class='bfc-verdict-title'>{title}</span>"
-        f"<span class='bfc-verdict-badge'>{strength}</span>"
+        f"<span class='{badge_cls}'>{strength}</span>"
         "</div>"
-        f"<div class='bfc-verdict-main'>{icon_svg}<span>{verdict} ({conf:.1%})</span></div>"
-        f"<div class='bfc-verdict-probs'>P(Real): <b>{p_real:.1%}</b>, P(Fake): <b>{p_fake:.1%}</b>{spread_str}</div>"
-        f"<div class='bfc-verdict-sub'>{subtitle}</div>"
+        "<div class='bfc-verdict-main'>"
+        f"<span class='bfc-verdict-label'>{verdict}</span>"
+        f"<span class='bfc-verdict-score'>{conf:.1%}</span>"
+        "</div>"
+        "<div class='bfc-split-labels'>"
+        f"<span>Authentic {real_pct:.1f}%</span>"
+        f"<span>Fabricated {fake_pct:.1f}%</span>"
+        "</div>"
+        "<div class='bfc-split-bar'>"
+        f"<div class='bfc-split-real' style='width:{real_pct:.1f}%'></div>"
+        f"<div class='bfc-split-fake' style='width:{fake_pct:.1f}%'></div>"
+        "<div class='bfc-split-mid'></div>"
+        "</div>"
+        f"<div class='bfc-verdict-sub'>{spread_str}{subtitle}</div>"
         "</div>"
     )
 
@@ -462,10 +469,10 @@ def run_inference(
             "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;'>"
             f"{left_card}{right_card}"
             "</div>"
-            f"<p style='margin:10px 0 0 0;font-size:0.86rem;color:#334155;'>"
+            f"<div class='bfc-delta-strip'>"
             f"Difference in P(Fake): <code>{delta:.1%}</code>. A large gap suggests the random-split "
             "models are picking up on familiar outlet layouts or resolution cues."
-            "</p>"
+            "</div>"
         )
         return (
             compare_html,
